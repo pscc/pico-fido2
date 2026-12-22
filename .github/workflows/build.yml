@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        board: [weact_studio_rp2040_16mb]
+        board: [pico2]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p build_ci
           cd build_ci
-          cmake .. -DPICO_BOARD=waveshare_rp2350_zero -DENABLE_EDDSA=1 -DCMAKE_BUILD_TYPE=MinSizeRel
+          cmake .. -DPICO_BOARD=${{ matrix.board }} -DENABLE_EDDSA=1 -DCMAKE_BUILD_TYPE=MinSizeRel
           make -j$(nproc)
 
       - name: Upload artifact
