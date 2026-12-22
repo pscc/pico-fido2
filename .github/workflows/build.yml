@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p build_ci
           cd build_ci
-          cmake .. -DPICO_BOARD=${{ matrix.board }}
+          cmake .. -DPICO_BOARD=waveshare_rp2350_zero -DENABLE_EDDSA=1 -DCMAKE_BUILD_TYPE=MinSizeRel
           make -j$(nproc)
 
       - name: Upload artifact
